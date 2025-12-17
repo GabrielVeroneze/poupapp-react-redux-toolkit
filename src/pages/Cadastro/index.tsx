@@ -1,5 +1,7 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router'
+import { defineUsuario } from '@/redux/slices/usuarioSlice'
 import {
     Section,
     Container,
@@ -18,6 +20,7 @@ import Botao from '@/components/Botao'
 import ilustracao from '@/assets/images/ilustracao-cadastro.png'
 
 const Cadastro = () => {
+    const dispatch = useDispatch()
     const navigate = useNavigate()
 
     const [nome, setNome] = useState('')
@@ -25,6 +28,7 @@ const Cadastro = () => {
     const [objetivoFinanceiro, setObjetivoFinanceiro] = useState('')
 
     const aoSubmeterFormulario = () => {
+        dispatch(defineUsuario({ nome, renda, objetivoFinanceiro }))
         navigate('/home')
     }
 
