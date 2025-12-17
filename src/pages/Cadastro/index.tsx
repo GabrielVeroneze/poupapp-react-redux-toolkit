@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router'
-import { defineUsuario } from '@/redux/slices/usuarioSlice'
+import {
+    defineOrcamentoDiario,
+    defineUsuario,
+} from '@/redux/slices/usuarioSlice'
 import {
     Section,
     Container,
@@ -29,6 +32,8 @@ const Cadastro = () => {
 
     const aoSubmeterFormulario = () => {
         dispatch(defineUsuario({ nome, renda, objetivoFinanceiro }))
+        dispatch(defineOrcamentoDiario(renda))
+
         navigate('/home')
     }
 
