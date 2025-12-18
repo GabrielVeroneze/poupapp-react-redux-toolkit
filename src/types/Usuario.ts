@@ -1,4 +1,4 @@
-export type ObjetivoFinanceiro = 'economizar' | 'investir' | 'controlar-gastos'
+import type { ObjetivoFinanceiro } from '@/types/ObjetivoFinanceiro'
 
 export interface Usuario {
     nome: string
