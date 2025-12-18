@@ -6,7 +6,7 @@ type UsuarioBase = Omit<Usuario, 'orcamentoDiario'>
 const initialState: Usuario = {
     nome: '',
     renda: '',
-    objetivoFinanceiro: '',
+    objetivoFinanceiro: 'economizar',
     orcamentoDiario: 0,
 }
 
