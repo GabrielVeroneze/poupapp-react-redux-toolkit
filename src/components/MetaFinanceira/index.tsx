@@ -1,4 +1,6 @@
+import { useSelector } from 'react-redux'
 import { TituloMetaFinanceira } from './styled'
+import type { RootState } from '@/redux/store'
 import Cartao from '@/components/Cartao'
 import CartaoCabecalho from '@/components/Cartao/CartaoCabecalho'
 import CartaoCorpo from '@/components/Cartao/CartaoCorpo'
@@ -7,6 +9,15 @@ import PigIcon from '@/components/Icones/PigIcon'
 import BarraProgresso from './BarraProgresso'
 
 const MetaFinanceira = () => {
+    const objetivoFinanceiro = useSelector(
+        (state: RootState) => state.usuario.objetivoFinanceiro,
+    )
+    const objetivosTipos = useSelector(
+        (state: RootState) => state.objetivos.objetivo,
+    )
+
+    const objetivo = objetivosTipos[objetivoFinanceiro]
+
     return (
         <Cartao>
             <CartaoCabecalho>Progresso da meta financeira</CartaoCabecalho>
@@ -14,7 +25,7 @@ const MetaFinanceira = () => {
                 <Descricao>
                     <TituloMetaFinanceira>
                         <PigIcon />
-                        Economizar
+                        {objetivo}
                     </TituloMetaFinanceira>
                     <BarraProgresso />
                 </Descricao>
