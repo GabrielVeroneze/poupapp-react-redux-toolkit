@@ -1,6 +1,8 @@
+export type ObjetivoFinanceiro = 'economizar' | 'investir' | 'controlar-gastos'
+
 export interface Usuario {
     nome: string
     renda: string
-    objetivoFinanceiro: string
+    objetivoFinanceiro: ObjetivoFinanceiro
     orcamentoDiario: number
 }
