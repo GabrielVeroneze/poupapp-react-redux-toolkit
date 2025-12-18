@@ -1,6 +1,6 @@
 import { createSelector } from '@reduxjs/toolkit'
 import type { RootState } from '../store'
-import type { ObjetivoFinanceiro } from '@/types/Usuario'
+import type { ObjetivoFinanceiro } from '@/types/ObjetivoFinanceiro'
 
 const getOrcamentoDiario = (state: RootState) => state.usuario.orcamentoDiario
 const getRendaMensal = (state: RootState) => state.usuario.renda
@@ -26,6 +26,6 @@ export const calculaMetaSelector = createSelector(
                 ? (metaMensal - orcamentoDiario) / metaMensal
                 : orcamentoDiario / metaMensal
 
-        return (progresso * 100).toFixed(2)
+        return progresso * 100
     },
 )
