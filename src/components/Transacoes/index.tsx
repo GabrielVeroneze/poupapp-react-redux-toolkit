@@ -1,6 +1,7 @@
 import { useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Container, ListaMovimentacoes } from '@/components/Contas/styled'
-import type { TransacaoDados } from '@/types/TransacaoDados'
+import type { RootState } from '@/redux/store'
 import Cartao from '@/components/Cartao'
 import CartaoCabecalho from '@/components/Cartao/CartaoCabecalho'
 import Botao from '@/components/Botao'
@@ -8,11 +9,11 @@ import MoneyIcon from '@/components/Icones/MoneyIcon'
 import Transacao from './Transacao'
 import TransacaoModal from './TransacaoModal'
 
-interface TransacoesProps {
-    transacoes: TransacaoDados[]
-}
+const Transacoes = () => {
+    const transacoes = useSelector(
+        (state: RootState) => state.transacoes.transacoes,
+    )
 
-const Transacoes = ({ transacoes }: TransacoesProps) => {
     const [isModalOpen, setIsModalOpen] = useState(false)
 
     const handleOpenModal = () => {
