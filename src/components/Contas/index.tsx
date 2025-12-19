@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { adicionaConta } from '@/redux/slices/contasSlice'
 import { Container, ListaMovimentacoes } from './styled'
 import type { ContaBancaria } from '@/types/ContaBancaria'
 import Cartao from '@/components/Cartao'
@@ -17,6 +19,8 @@ interface ContasProps {
 }
 
 const Contas = ({ contas }: ContasProps) => {
+    const dispatch = useDispatch()
+
     const [isModalOpen, setIsModalOpen] = useState(false)
     const [novaConta, setNovaConta] = useState({
         banco: '',
@@ -32,6 +36,8 @@ const Contas = ({ contas }: ContasProps) => {
     }
 
     const aoAdicionarConta = () => {
+        dispatch(adicionaConta(novaConta))
+
         handleCloseModal()
     }
 
