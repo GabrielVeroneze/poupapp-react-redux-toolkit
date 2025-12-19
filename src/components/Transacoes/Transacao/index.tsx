@@ -1,3 +1,5 @@
+import { formatadorMoeda } from '@/utils/formatadorMoeda'
+import { formatadorData } from '@/utils/formatadorData'
 import { ItemTransacao, SaldoTransacao, TituloTransacao } from './styled'
 import type { TransacaoDados } from '@/types/TransacaoDados'
 
@@ -10,10 +12,10 @@ const Transacao = ({ transacao }: TransacaoProps) => {
         <ItemTransacao>
             <TituloTransacao $tipo={transacao.tipo}>
                 <h3>{transacao.nome}</h3>
-                <span>{transacao.valor}</span>
+                <span>{formatadorMoeda.format(transacao.valor)}</span>
             </TituloTransacao>
             <SaldoTransacao>
-                <p>{transacao.data}</p>
+                <p>{formatadorData(transacao.data)}</p>
             </SaldoTransacao>
         </ItemTransacao>
     )
