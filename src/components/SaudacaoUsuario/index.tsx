@@ -4,7 +4,7 @@ import type { RootState } from '@/redux/store'
 
 const SaudacaoUsuario = () => {
     const nomeUsuario = useSelector((state: RootState) => state.usuario.nome)
- 
+
     return (
         <Usuario>
             <h1>Olá, {nomeUsuario}</h1>
