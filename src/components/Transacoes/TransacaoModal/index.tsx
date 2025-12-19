@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { useDispatch } from 'react-redux'
+import { adicionaTransacao } from '@/redux/slices/transacoesSlice'
+import type { TipoTransacao, TransacaoDados } from '@/types/TransacaoDados'
 import CampoTexto from '@/components/CampoTexto'
 import Fieldset from '@/components/Fieldset'
 import Form from '@/components/Form'
@@ -8,21 +11,27 @@ import Modal from '@/components/Modal'
 import SelectGroup from '@/components/SelectGroup'
 import SelectOption from '@/components/SelectOption'
 
+type NovaTransacao = Omit<TransacaoDados, 'id'>
+
 interface TransacaoModalProps {
     isOpen: boolean
     onCloseModal: () => void
 }
 
 const TransacaoModal = ({ isOpen, onCloseModal }: TransacaoModalProps) => {
-    const [novaTransacao, setNovaTransacao] = useState({
+    const dispatch = useDispatch()
+
+    const [novaTransacao, setNovaTransacao] = useState<NovaTransacao>({
         nome: '',
         valor: 0,
-        tipo: '',
+        tipo: 'receita',
         categoria: '',
         data: '',
     })
 
     const aoSubmeterFormModal = () => {
+        dispatch(adicionaTransacao(novaTransacao))
+
         onCloseModal()
     }
 
@@ -73,7 +82,7 @@ const TransacaoModal = ({ isOpen, onCloseModal }: TransacaoModalProps) => {
                         onChange={(e) =>
                             setNovaTransacao({
                                 ...novaTransacao,
-                                tipo: e.target.value,
+                                tipo: e.target.value as TipoTransacao,
                             })
                         }
                     >
