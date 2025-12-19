@@ -12,7 +12,7 @@ import BalancoFinanceiro from '@/components/BalancoFinanceiro'
 
 const transacoes: TransacaoDados[] = [
     {
-        id: 1,
+        id: '41dce965-636a-489c-bdb9-c951f72ab07d',
         nome: 'Compra de supermercado',
         valor: 150,
         tipo: 'despesa',
@@ -20,7 +20,7 @@ const transacoes: TransacaoDados[] = [
         data: '2024-10-10',
     },
     {
-        id: 2,
+        id: 'ee89fbeb-4ea9-40cb-b015-2a8066d3f209',
         nome: 'Pagamento de aluguel',
         valor: 1000,
         tipo: 'despesa',
@@ -28,7 +28,7 @@ const transacoes: TransacaoDados[] = [
         data: '2024-10-05',
     },
     {
-        id: 3,
+        id: '42e13b74-b35f-4808-acb9-a9750b8de47c',
         nome: 'Recebimento de salário',
         valor: 3000,
         tipo: 'receita',
