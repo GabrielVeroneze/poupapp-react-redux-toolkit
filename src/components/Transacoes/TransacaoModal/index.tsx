@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { adicionaTransacao } from '@/redux/slices/transacoesSlice'
+import { atualizaOrcamento } from '@/redux/slices/usuarioSlice'
 import type { TipoTransacao, TransacaoDados } from '@/types/TransacaoDados'
 import CampoTexto from '@/components/CampoTexto'
 import Fieldset from '@/components/Fieldset'
@@ -31,6 +32,12 @@ const TransacaoModal = ({ isOpen, onCloseModal }: TransacaoModalProps) => {
 
     const aoSubmeterFormModal = () => {
         dispatch(adicionaTransacao(novaTransacao))
+        dispatch(
+            atualizaOrcamento({
+                tipo: novaTransacao.tipo,
+                valor: novaTransacao.valor,
+            }),
+        )
 
         onCloseModal()
     }
