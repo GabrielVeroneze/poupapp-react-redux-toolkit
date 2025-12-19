@@ -1,7 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { Usuario } from '@/types/Usuario'
+import type { TransacaoDados } from '@/types/TransacaoDados'
 
 type UsuarioBase = Omit<Usuario, 'orcamentoDiario'>
+type Transacao = Pick<TransacaoDados, 'valor' | 'tipo'>
 
 const initialState: Usuario = {
     nome: '',
@@ -30,9 +32,19 @@ const usuarioSlice = createSlice({
 
             state.orcamentoDiario = Math.floor(rendaNumerica / 30)
         },
+        atualizaOrcamento: (state, action: PayloadAction<Transacao>) => {
+            let valor = action.payload.valor
+
+            if (action.payload.tipo !== 'receita') {
+                valor = -valor
+            }
+
+            state.orcamentoDiario += valor
+        },
     },
 })
 
-export const { defineUsuario, defineOrcamentoDiario } = usuarioSlice.actions
+export const { defineUsuario, defineOrcamentoDiario, atualizaOrcamento } =
+    usuarioSlice.actions
 
 export default usuarioSlice.reducer
