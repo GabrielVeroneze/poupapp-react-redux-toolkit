@@ -1,4 +1,4 @@
-export const formatador = new Intl.NumberFormat('pt-BR', {
+export const formatadorMoeda = new Intl.NumberFormat('pt-BR', {
     style: 'currency',
     currency: 'BRL',
     minimumFractionDigits: 2,
