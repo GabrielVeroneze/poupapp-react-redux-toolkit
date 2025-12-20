@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { useDispatch } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { adicionaConta } from '@/redux/slices/contasSlice'
 import { Container, ListaMovimentacoes } from './styled'
-import type { ContaBancaria } from '@/types/ContaBancaria'
+import type { RootState } from '@/redux/store'
 import Cartao from '@/components/Cartao'
 import CartaoCabecalho from '@/components/Cartao/CartaoCabecalho'
 import Botao from '@/components/Botao'
@@ -14,11 +14,8 @@ import Label from '@/components/Label'
 import CampoTexto from '@/components/CampoTexto'
 import Conta from './Conta'
 
-interface ContasProps {
-    contas: ContaBancaria[]
-}
-
-const Contas = ({ contas }: ContasProps) => {
+const Contas = () => {
+    const contas = useSelector((state: RootState) => state.contas.contas)
     const dispatch = useDispatch()
 
     const [isModalOpen, setIsModalOpen] = useState(false)
