@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { adicionaConta } from '@/redux/slices/contasSlice'
+import { atualizaSaldoOrcamento } from '@/redux/slices/usuarioSlice'
 import { Container, ListaMovimentacoes } from './styled'
 import type { RootState } from '@/redux/store'
 import Cartao from '@/components/Cartao'
@@ -34,6 +35,7 @@ const Contas = () => {
 
     const aoAdicionarConta = () => {
         dispatch(adicionaConta(novaConta))
+        dispatch(atualizaSaldoOrcamento(novaConta.saldo))
 
         handleCloseModal()
     }
