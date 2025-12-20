@@ -8,6 +8,8 @@ import {
     LinearScale,
     Tooltip,
 } from 'chart.js'
+import { useSelector } from 'react-redux'
+import { gastosPorCategoriaSelector } from '@/redux/selectors/gastosPorCategoriaSelector'
 import { AreaChart } from './styled'
 import Cartao from '@/components/Cartao'
 import CartaoCabecalho from '@/components/Cartao/CartaoCabecalho'
@@ -23,11 +25,14 @@ ChartJS.register([
 ])
 
 const BalancoFinanceiro = () => {
+    const categoriasAgrupadas = useSelector(gastosPorCategoriaSelector)
+
     const data = {
+        labels: Object.keys(categoriasAgrupadas),
         datasets: [
             {
                 label: 'Gastos por categoria',
-                data: [12, 19, 3, 5, 2, 3],
+                data: Object.values(categoriasAgrupadas),
                 backgroundColor: [
                     'rgba(255, 99, 132, 0.2)',
                     'rgba(54, 162, 235, 0.2)',
@@ -54,7 +59,17 @@ const BalancoFinanceiro = () => {
             <CartaoCabecalho>Gastos por categoria</CartaoCabecalho>
             <CartaoCorpo>
                 <AreaChart>
-                    <Pie data={data} />
+                    <Pie
+                        data={data}
+                        options={{
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                },
+                            },
+                        }}
+                    />
                 </AreaChart>
             </CartaoCorpo>
         </Cartao>
